@@ -8,6 +8,7 @@
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
+- [What is asynchronous web scraping?](#what-is-asynchronous-web-scraping)
 - [Sending asynchronous HTTP requests](#sending-asynchronous-http-requests)
   * [1. Create an empty Python file with a main function](#1-create-an-empty-python-file-with-a-main-function)
   * [2. Track script execution time](#2-track-script-execution-time)
@@ -23,6 +24,11 @@
   * [5. Add save_product function](#5-add-save_product-function-1)
   * [6. Run the script](#6-run-the-script-1)
 - [Comparing the performance of sync and async](#comparing-the-performance-of-sync-and-async)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 In this tutorial, we will focus on scraping multiple URLs using the asynchronous method, and by comparing it to the synchronous one, we will demonstrate why it can be more beneficial. See the [<u>full blog
 post</u>](https://oxylabs.io/blog/asynchronous-web-scraping-python-aiohttp?utm_source=github&utm_medium=referral&utm_content=asynchronous-web-scraping-python&groupid=877)
@@ -30,6 +36,18 @@ for more information on asynchronous web scraping.
 
 You can also check out [<u>one of our videos</u>](https://www.youtube.com/watch?v=Raa9f5kpvtE) for a visual representation of
 the same web scraping tutorial.
+
+## What is asynchronous web scraping?
+
+Asynchronous web scraping sends many HTTP requests concurrently from one thread, instead of
+waiting for each response before starting the next. Scraping is almost entirely waiting on the
+network, so this is where nearly all of the available speed-up lives.
+
+In Python that means `asyncio` and an async HTTP client — here
+[aiohttp](https://docs.aiohttp.org/). You define coroutines, schedule them as tasks, and await
+them together; the event loop interleaves the waiting. This tutorial writes the same scraper
+twice, synchronously and asynchronously, and times both, so the difference is measured rather
+than asserted.
 
 ## Sending asynchronous HTTP requests
 
@@ -470,3 +488,54 @@ synchronous one. This proves that scraping asynchronously is indeed more
 beneficial due to its noticeable time efficiency.
 
 ![Time comparison of synchronous and asynchronous web scraping](images/speed_comparison.png)
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Concurrent fetching | Many requests in flight at once from a single thread |
+| Measured comparison | The same job run synchronously and asynchronously, timed both ways |
+| Task orchestration | `asyncio.create_task` and `asyncio.gather` over a list of URLs |
+| Session reuse | One `aiohttp.ClientSession` across the run, rather than a connection per request |
+| Parsing in the loop | Results parsed as they arrive instead of after everything finishes |
+| Writing results | Each product saved as it is parsed, so a long run is not lost on failure |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=asynchronous-web-scraping-python&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### How much faster is async, really?
+
+In the run below, roughly 3 seconds against 16 for the same work. The gain scales with how much of your time is spent waiting on the network, so it is large for scraping and small for CPU-bound parsing.
+
+### Async or multithreading?
+
+Both solve I/O waiting. Async has lower overhead per task and scales to thousands of concurrent requests; threads need no rewrite of existing synchronous code. See [how to make web scraping faster](https://github.com/oxylabs/how-to-make-web-scraping-faster) for a side-by-side comparison including multiprocessing.
+
+### Will sending everything at once get me blocked?
+
+Unbounded concurrency is the usual cause of trouble. Cap it with an `asyncio.Semaphore`, and spread requests across [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=asynchronous-web-scraping-python&groupid=877) so one address is not carrying the whole run.
+
+### Can I use `requests` with asyncio?
+
+Not usefully — `requests` blocks the event loop. Use `aiohttp` or `httpx` in async mode; see [httpx vs requests vs aiohttp](https://github.com/oxylabs/httpx-vs-requests-vs-aiohttp).
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=asynchronous-web-scraping-python&groupid=877) — concurrency handled for you, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=asynchronous-web-scraping-python&groupid=877)
+- [Asynchronous web scraping with Python](https://oxylabs.io/blog/asynchronous-web-scraping-python-aiohttp?utm_source=github&utm_medium=referral&utm_content=asynchronous-web-scraping-python&groupid=877) — the full write-up
+- [aiohttp proxy integration](https://github.com/oxylabs/aiohttp-proxy-integration)
+- [How to make web scraping faster](https://github.com/oxylabs/how-to-make-web-scraping-faster)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=asynchronous-web-scraping-python&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=asynchronous-web-scraping-python&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
